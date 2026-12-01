@@ -24,6 +24,7 @@ def data_de_nascimento():
 
     print()
     return data
+
 def cadastro_de_vendedores(vendedores):
     id = 1
     while f"{id:04d}" in vendedores:
