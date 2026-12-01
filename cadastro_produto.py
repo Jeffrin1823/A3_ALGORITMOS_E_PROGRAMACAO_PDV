@@ -1,22 +1,46 @@
+from datetime import datetime
+import msvcrt
+
+def data():
+    numeros = ""
+    mensagem = "Informe a data de vencimento: "
+
+    print(mensagem, end="", flush=True)
+
+    while len(numeros) < 8:
+        tecla = msvcrt.getwch()
+        if tecla.isdigit():
+            numeros += tecla
+        elif tecla == "\b" and numeros:
+            numeros = numeros[:-1]
+        if len(numeros) <= 2:
+            data = numeros
+        elif len(numeros) <= 4:
+            data = numeros[:2] + "/" + numeros[2:]
+        else:
+            data = numeros[:2] + "/" + numeros[2:4] + "/" + numeros[4:]
+
+        print("\r\x1b[2K" + mensagem + data, end="", flush=True)
+
+    print()
+    return data
+
+
 def cadastro_produto(produto):
     id = 1
     while f"{id:04d}" in produto:
         id += 1
 
     while True:
-            p = input("Deseja Cadastrar algum Produto (s/n)? " ).strip().lower()
+            p = input("Deseja cadastrar algum produto (s/n)? " ).strip().lower()
             if p.strip().lower() in ("sim"):
                 while True:
-                    nome = input("Digite o nome do produto, que você deseja Adicionar: ").title().strip()
+                    nome = input("Digite o nome do produto, que você deseja adicionar: ").title().strip()
                     valor = input("Digite o valor do produto: ")
                     valor = valor.replace(",", ".")
                     valor = float(valor)
                     estoque = int(input("Digite a quantidade que tem no estoque desse produto: " ))
-                    data_de_vencimento = input("Informe a data de validade do produto no formato DD/MM/AAAA: ")
-                    dia, mes, ano = data_de_vencimento.split("/")
-                    dia = int(dia)
-                    mes = int(mes)
-                    ano = int(ano)
+                    data_de_vencimento = data()
                     produto[f"{id:04d}"] = {"nome": nome, "valor": valor, "estoque": estoque, "Vencimento": data_de_vencimento }
                     id += 1
 
@@ -24,7 +48,7 @@ def cadastro_produto(produto):
                         add = input("Deseja adicionar mais algum produto (s/n)? ").strip().lower()
                         if add.strip().lower() in ("sim", "s", "não", "nao", "n"):
                             break
-                        print("Eu não entendi, poderia digitar novamente ? ")
+                        print("Eu não entendi, poderia digitar novamente? ")
                     if add in ("não", "nao", "n"):
                         print("Saindo...")
                         break
@@ -33,7 +57,7 @@ def cadastro_produto(produto):
                 print("Saindo...")
                 break
             else:
-                print("Eu não entendi, Poderia Digitar novamente ?")
+                print("Eu não entendi, poderia digitar novamente?")
     return produto 
 
 from datetime import date

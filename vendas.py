@@ -1,7 +1,6 @@
 from datetime import datetime
 from time import sleep
 
-
 def escolher_pessoa(cadastros, tipo):
     print(f"\nSelecione um {tipo}:")
     if tipo == "cliente":
@@ -197,7 +196,6 @@ def gerar_relatorio(vendas):
 
     for venda in vendas:
         data_venda = datetime.strptime(venda["data"], "%d/%m/%Y %H:%M").date() 
-        #(O .date converte venda["data"], que está exibindo a hora, para exibir apenas data)
 
         if data_inicio <= data_venda and data_fim >= data_venda:
 
